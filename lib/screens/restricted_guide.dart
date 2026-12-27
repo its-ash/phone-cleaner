@@ -43,7 +43,7 @@ class RestrictedSettingsGuide extends StatelessWidget {
         ],
         const UiGap(UiSpace.xs),
         UiButton(
-          'Open Sift app settings',
+          'Open Sweep app settings',
           icon: Icons.open_in_new_rounded,
           onPressed: () => store.openAppDetails(),
         ),

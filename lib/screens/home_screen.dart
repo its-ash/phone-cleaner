@@ -62,7 +62,7 @@ class _HomeScreenState extends State<HomeScreen> {
         final ready = store.status == InboxStatus.ready && store.total > 0;
         return UiScaffold(
           appBar: UiAppBar(
-            title: 'Sift',
+            title: 'Sweep',
             actions: [
               UiIconButton(
                 Icons.refresh_rounded,

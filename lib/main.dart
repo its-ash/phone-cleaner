@@ -17,7 +17,7 @@ class SiftApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return UiApp(
-      title: 'Sift',
+      title: 'Sweep',
       home: HomeScreen(store: store),
     );
   }

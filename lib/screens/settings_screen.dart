@@ -33,7 +33,7 @@ class SettingsScreen extends StatelessWidget {
                     'Current default',
                     icon: Icons.sms_rounded,
                     iconStatus: isSelf ? UiStatus.warning : UiStatus.success,
-                    value: isSelf ? 'Sift' : (store.defaultApp.label ?? 'Unknown'),
+                    value: isSelf ? 'Sweep' : (store.defaultApp.label ?? 'Unknown'),
                   ),
                   UiListTile(
                     'Sift role status',
@@ -82,9 +82,7 @@ class SettingsScreen extends StatelessWidget {
               const UiGap(UiSpace.lg),
               const UiAppearanceSection(),
               const UiGap(UiSpace.lg),
-              const UiUpdateSection(storeId: 'sift'),
-              const UiGap(UiSpace.lg),
-              const UiDeveloperSection(),
+              const UiUpdateSection(storeId: 'sweep'),
             ],
           );
         },

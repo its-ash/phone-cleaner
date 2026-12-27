@@ -1,4 +1,4 @@
-# Sift (package: sift / com.itsash.sift)
+# Sweep (package: sift / com.itsash.sift)
 
 Android SMS inbox cleaner. Reads the whole SMS store (all boxes) and MMS, sorts
 each message into a category on the phone, and deletes a whole category, picked
@@ -12,7 +12,7 @@ database; no third-party app can read or delete them. `screens/rcs_card.dart`
 launch intent for `com.google.android.apps.messaging`, falls back to the default
 SMS app) and "Switch back" buttons plus a stale-thread hint. It shows after a
 clean (with the summary "Removed N SMS and M MMS...") and always in Settings.
-Keep it and the README section "What Sift can't delete" in sync.
+Keep it and the README section "What Sweep can't delete" in sync.
 
 ## Messages and keys
 
@@ -26,7 +26,7 @@ the list in `InboxStore`; changing it clears the selection.
 
 Android (4.4+) lets only the **default SMS app** write to or delete from the SMS
 provider. Other apps' deletes silently remove nothing. So `delete_flow.dart`:
-confirm → if Sift is not the default, explain, then
+confirm → if Sweep is not the default, explain, then
 `requestDefaultSmsApp` (`RoleManager.createRequestRoleIntent(ROLE_SMS)` on 10+,
 `ACTION_CHANGE_DEFAULT` below; returns `{granted, elapsedMs, error}`) →
 `store.delete` (`planDelete` → `executeDelete`: SMS in chunks of 400 via
@@ -48,20 +48,20 @@ default's package and label are kept in `shared_preferences`.
 To be eligible for the role the manifest must declare all four of:
 `SmsDeliverReceiver` (SMS_DELIVER), `MmsDeliverReceiver` (WAP_PUSH_DELIVER),
 `ComposeSmsActivity` (SENDTO sms/smsto), `HeadlessSmsSendService`
-(RESPOND_VIA_MESSAGE). Do not remove any of them. While Sift holds the
+(RESPOND_VIA_MESSAGE). Do not remove any of them. While Sweep holds the
 role, `SmsDeliverReceiver` writes incoming SMS into the inbox so nothing is
 lost; MMS is not saved and no notifications are shown. The home screen shows a
-banner while Sift is the default.
+banner while Sweep is the default.
 
 ## Restricted settings (Android 13+)
 
 APK-installed apps get "Restricted settings": the SMS permission and the SMS
-role are refused until the user opens Settings → Apps → Sift → ⋮ → Allow
+role are refused until the user opens Settings → Apps → Sweep → ⋮ → Allow
 restricted settings. `looksRestricted(sdk, outcome)` in `lib/sms/role_state.dart`
 flags it (sdk ≥ 33, not granted, and the request failed or answered in under
 600 ms, or loading the inbox threw a SecurityException). Then
 `InboxStore.restrictedSuspected` is set and the UI shows
-`screens/restricted_guide.dart` (steps for Android 13/14/15, "Open Sift app
+`screens/restricted_guide.dart` (steps for Android 13/14/15, "Open Sweep app
 settings" via `ACTION_APPLICATION_DETAILS_SETTINGS`, Retry): in the home
 empty state, in a sheet when the role request fails, and always in Settings →
 Permissions. The same steps are in README.md (Install). Keep all three in sync
@@ -112,11 +112,11 @@ Permissions. The same steps are in README.md (Install). Keep all three in sync
 
 ## Release (Ash Store)
 
-- `store.json` (id `sift`, repo its-ash/sift), `store.mk`,
-  `index.html` + `CNAME` (`sift.itsash.in`). See
+- `store.json` (id `sift`, repo its-ash/sweep), `store.mk`,
+  `index.html` + `CNAME` (`sweep.itsash.in`). See
   `../ash-store/store-kit/STORE.md`.
 - `make deploy` = bump version → build → commit, tag `vX.Y.Z`, push → GitHub
-  release with `sift.apk` → topics, homepage, Pages. Never create releases,
+  release with `sweep.apk` → topics, homepage, Pages. Never create releases,
   tags or asset names by hand.
 - Do not edit `store.mk` here. Edit `../ash-store/store-kit/store.mk`, then run
   `make store-sync` at the workspace root.
