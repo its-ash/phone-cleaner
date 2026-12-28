@@ -1,11 +1,11 @@
 {
-  "id": "sweep",
-  "name": "Sweep",
-  "repo": "its-ash/sweep",
+  "id": "phone-cleaner",
+  "name": "Cleaner",
+  "repo": "its-ash/phone-cleaner",
   "package": "com.itsash.sift",
-  "tagline": "Sort your SMS inbox into categories and delete them in bulk.",
-  "description": "Sweep sorts your SMS inbox into OTPs, bank and payments, orders and deliveries, promotions, alerts and personal messages. Delete a whole category, pick single messages, or select everything and clear it in one go. Sorting happens on your phone and your messages never leave it.",
-  "category": "Utilities",
+  "tagline": "All-in-one UFS storage optimizer, gallery photo cleaner, SMS inbox cleaner and RAM monitor.",
+  "description": "Cleaner combines UFS flash storage care, gallery decluttering, SMS inbox bulk cleanup and live RAM/zRAM monitoring in one fast offline app. Compact system caches for FTL over-provisioning headroom, clean leftover APKs and duplicate files, benchmark 4K random IOPS, remove duplicate/blurry photos and oversized videos, and sort or bulk-delete junk SMS categories. Everything stays 100% on your phone.",
+  "category": "Tools",
   "icon": "assets/icon/logo-1024.png",
-  "homepage": "https://sweep.itsash.in/"
+  "homepage": "https://phone-cleaner.itsash.in/"
 }

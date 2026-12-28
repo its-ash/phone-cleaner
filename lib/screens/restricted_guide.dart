@@ -43,7 +43,7 @@ class RestrictedSettingsGuide extends StatelessWidget {
         ],
         const UiGap(UiSpace.xs),
         UiButton(
-          'Open Sweep app settings',
+          'Open Cleaner app settings',
           icon: Icons.open_in_new_rounded,
           onPressed: () => store.openAppDetails(),
         ),

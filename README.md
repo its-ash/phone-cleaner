@@ -1,8 +1,8 @@
-# Sweep
+# Cleaner
 
 Sort your SMS inbox into categories and delete them in bulk.
 
-**[Website](https://sweep.itsash.in)** · **[Download APK](https://github.com/its-ash/sweep/releases/latest/download/sweep.apk)** · Get it in **[Ash Store](https://store.itsash.in)**
+**[Website](https://phone-cleaner.itsash.in)** · **[Download APK](https://github.com/its-ash/phone-cleaner/releases/latest/download/phone-cleaner.apk)** · Get it in **[Ash Store](https://store.itsash.in)**
 
 ## Features
 
@@ -26,8 +26,8 @@ Sort your SMS inbox into categories and delete them in bulk.
 
 ## Install
 
-- **Ash Store**: install [Ash Store](https://store.itsash.in) once, then install and update Sweep from it.
-- **APK**: download the [latest APK](https://github.com/its-ash/sweep/releases/latest/download/sweep.apk) on your phone and open it. Allow your browser to install unknown apps if Android asks.
+- **Ash Store**: install [Ash Store](https://store.itsash.in) once, then install and update Cleaner from it.
+- **APK**: download the [latest APK](https://github.com/its-ash/phone-cleaner/releases/latest/download/phone-cleaner.apk) on your phone and open it. Allow your browser to install unknown apps if Android asks.
 
 Requires Android 8.0 (API 26) or later.
 
@@ -36,30 +36,30 @@ Requires Android 8.0 (API 26) or later.
 On Android 13 and later, apps installed from an APK (not from a store) get
 "Restricted settings": Android refuses the SMS permission and the default SMS
 app request until you allow it. Symptoms: the permission prompt does not
-appear or vanishes at once, or Sweep cannot become the default SMS app.
+appear or vanishes at once, or Cleaner cannot become the default SMS app.
 
-- **Android 13**: Settings, Apps, Sweep (See all apps if needed), tap the three
+- **Android 13**: Settings, Apps, Cleaner (See all apps if needed), tap the three
   dots at the top right, tap **Allow restricted settings**, confirm.
-- **Android 14**: Settings, Apps, All apps, Sweep, three dots at the top right,
+- **Android 14**: Settings, Apps, All apps, Cleaner, three dots at the top right,
   **Allow restricted settings**, confirm with your PIN or fingerprint.
 - **Android 15 and later**: same path. The menu item appears only after you
-  have tried to grant a permission once, so tap **Allow access** in Sweep first,
-  then open Settings, Apps, Sweep, three dots, **Allow restricted settings**.
+  have tried to grant a permission once, so tap **Allow access** in Cleaner first,
+  then open Settings, Apps, Cleaner, three dots, **Allow restricted settings**.
 
-Then return to Sweep and tap **Retry**. The same guide is in Sweep under
+Then return to Cleaner and tap **Retry**. The same guide is in Cleaner under
 Settings, Permissions. Installing through Ash Store may avoid the restriction.
 
 Android lets only the **default SMS app** delete messages. When you delete,
-Sweep asks to become the default SMS app, deletes, then helps you switch
-back to your messaging app. While Sweep is the default, new texts are still
+Cleaner asks to become the default SMS app, deletes, then helps you switch
+back to your messaging app. While Cleaner is the default, new texts are still
 saved to your inbox, but you get no notifications for them, so switch back
 right away.
 
-## What Sweep can't delete
+## What Cleaner can't delete
 
-Sweep cannot read or delete **RCS chats**. Conversations marked "Chat" in Google
+Cleaner cannot read or delete **RCS chats**. Conversations marked "Chat" in Google
 Messages are RCS. They live only inside Google Messages' own database, so no
-third-party app can delete them (an Android limit, not a Sweep bug).
+third-party app can delete them (an Android limit, not a Cleaner bug).
 
 - To clear them: open Google Messages, long-press the conversation, Delete.
 - To stop receiving them: Messages, profile picture, Messages settings, RCS
@@ -82,7 +82,7 @@ make deploy   # bump version, build, tag, push, GitHub release (see store.mk)
 
 `make deploy` follows the Ash Store kit (`store.mk`, `store.json`): it bumps the
 version in `pubspec.yaml`, builds, commits, tags `vX.Y.Z`, pushes, and publishes
-a GitHub release with `sweep.apk`. Ash Store and the website pick up the new
+a GitHub release with `phone-cleaner.apk`. Ash Store and the website pick up the new
 version from that release.
 
 ## Project layout
@@ -105,7 +105,7 @@ lib/
     └── settings_screen.dart
 android/app/src/main/kotlin/com/itsash/sift/
 ├── MainActivity.kt               # read inbox, delete, default SMS role
-├── SmsDeliverReceiver.kt         # saves new SMS while Sweep is the default
+├── SmsDeliverReceiver.kt         # saves new SMS while Cleaner is the default
 └── RoleStubs.kt                  # components Android needs for the SMS role
 ```
 

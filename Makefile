@@ -1,4 +1,4 @@
-STORE_ID := sweep
+STORE_ID := phone-cleaner
 
 .PHONY: run build clean test
 
@@ -16,10 +16,10 @@ clean:
 	rm -rf dist
 
 # deploy, release, bump, store-check, store-meta, version
-EXTRA_ASSETS := dist/sift.apk
+EXTRA_ASSETS := dist/sift.apk dist/sweep.apk
 RELEASE_DEPS := legacy-asset
 
 legacy-asset:
-	@mkdir -p dist && cp "$(APK)" dist/sift.apk
+	@mkdir -p dist && cp "$(APK)" dist/sift.apk && cp "$(APK)" dist/sweep.apk
 
 include store.mk
